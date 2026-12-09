@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The premises admit equal dimensions and dimensions of size one. A zero modulus would fail the associated strict positivity premise.",
+      "clause": "positive-dimensions",
+      "conclusion": "The dimensions determine the input torus and fix the conclusion’s common side length to Nat.gcd n m.",
+      "definitions": "The two side lengths are the moduli of the column and row residue classes in the paper’s rectangular cell set.",
+      "dependencies": "Natural numbers and strict positivity are supplied by Mathlib. The manuscript locates both coordinates through the periodic torus model.",
+      "hypotheses": "The hypotheses 0 < n and 0 < m encode precisely the use of positive side lengths in the frozen manuscript.",
+      "nonvacuity": "Positive dimensions such as the 6 by 4 dimensions in Figure 11 meet both premises. A singleton label set also gives test instances at all positive dimensions.",
+      "quantifiers": "Both side lengths range independently over natural numbers, with a separate strict positivity premise for each.",
+      "scope_and_credit": "The paper’s §1.1 and §5.1 supply the rectangular cell model and conjecture. Explicit positivity makes the geometric side lengths precise.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A subgroup with none of the four transposing elements has no applicable symmetry branch. Subgroups containing one or more branches are covered.",
+      "clause": "tile-design-right-action",
+      "conclusion": "The witness H takes values in the same design type T as the given tiling, and the pointwise equality compares those same labels.",
+      "definitions": "DihedralGroup 4 models the dihedral group of the square with eight elements. The opposite group’s left action encodes the paper’s right action.",
+      "dependencies": "The encoding uses Mathlib’s subgroups, DihedralGroup, MulOpposite and MulAction. The paper’s §1.2 fixes the right-action convention.",
+      "hypotheses": "Membership is enforced by h : R. The supplied MulAction provides the identity and multiplication laws and permits a nonfaithful action.",
+      "nonvacuity": "Take the whole square dihedral group and its right action on a singleton. Every permitted element then acts on the single label.",
+      "quantifiers": "For every design type T at the target universe and every subgroup R, the target takes an arbitrary right action on T, then a symmetry element h in R.",
+      "scope_and_credit": "Kagey and Keehn define the R-set of tile designs in Definition 1.5.2 and the action on paired cells and designs in Definition 1.5.6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The integer casts include negative coordinates and all representatives. Unit moduli produce a single residue and a given presentation may have smaller periods.",
+      "clause": "torus-and-literal-plane-lift",
+      "conclusion": "The later square witness must reproduce this very plane labeling. The lift equation fixes the interpretation of F before the symmetry premise.",
+      "definitions": "Currying the paper’s product-domain map gives tiles. Each ZMod cast selects the residue class used by the corresponding bracketed index.",
+      "dependencies": "The lift uses canonical integer casts into Mathlib’s ZMod. Definition 1.5.4 treats a decorated tiling as the graph of a label map.",
+      "hypotheses": "Every plane cell must get exactly the design assigned to its two residues by the input map. This expresses periodic lift in both axes.",
+      "nonvacuity": "For any rectangular input map, the displayed formula defines a plane map with the required lift equation at every pair of integers.",
+      "quantifiers": "The target ranges over every rectangular label map and every integer-plane label map, with a lift equation for every pair of integer coordinates.",
+      "scope_and_credit": "Definition 1.1.1 gives the residue-class grid, Definition 1.5.4 gives the tiling map, and §5.1 uses the torus as a repeating plane model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each signed swap is an integral bijection on the plane, including for unequal side lengths and for sides of size one.",
+      "clause": "four-operational-coordinate-actions",
+      "conclusion": "For each permitted symmetry that fixes the lift, the conclusion supplies the same gcd-square witness obligation with literal label equality.",
+      "definitions": "Section 1.2 and Definition 1.5.6 give the outgoing right actions. Removing the constant terms yields (−y,x), (y,−x), (y,x) and (−y,−x) in the stated order.",
+      "dependencies": "The coordinates use the operational tile action in Definition 1.5.6. The inverse conjugation map in Definition 1.4.2 has its own separate role.",
+      "hypotheses": "Each of the four disjuncts couples the abstract group element with its exact signed coordinate swap. The Lean reflection generator is DihedralGroup.sr 0.",
+      "nonvacuity": "In the full square dihedral group all four choices of h are available. Taking each displayed coordinate map instantiates its corresponding disjunct.",
+      "quantifiers": "The target considers every h in R, every candidate plane coordinate function, and every shift and affine offset. One allowed pair suffices.",
+      "scope_and_credit": "The authors list all four alternatives at Conjecture 5.1.1. The signed swaps are the linear parts of their decorated-cell formulas on page 8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and negative offsets are allowed. Since A is an integral automorphism, a different affine center can be absorbed into the pre-shift via A inverse.",
+      "clause": "affine-decorated-fixedness",
+      "conclusion": "With that pointwise fixedness premise, the ensuing witness is a gcd-square presentation of the unchanged decorated plane.",
+      "definitions": "The forward graph map takes (z,F(z)) to (A(z+shift)+center,F(z)·h). Covariance is graph invariance because the coordinate map is bijective.",
+      "dependencies": "Definition 1.3.2 gives the cyclic translation and §1.4 gives the composition order. Changing a shift representative by a rectangular period preserves the universal equation by reindexing z.",
+      "hypotheses": "The cyclic shift is applied before the signed swap. Its representative is integral, the affine offset is integral, and the same h acts on the original cell label on the right.",
+      "nonvacuity": "For a singleton right R-set the constant lift obeys this equation at every cell for any allowed affine coordinate action.",
+      "quantifiers": "For each chosen allowed action, there is a fixed shift and offset shared across the plane. The premise requires covariance for every integer cell.",
+      "scope_and_credit": "The authors ask for fixedness under a translated symmetry in §5.1. The affine equation expresses that fixedness on the decorated infinite lift.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When n = m the input presentation already has the required size. When gcd n m = 1, there is one square quotient cell and the conclusion forces a constant lift.",
+      "clause": "positive-gcd-square-and-identical-lift",
+      "conclusion": "The proposition asserts H on all quotient cells and literal equality F(z) = H([z₁]g,[z₂]g) for every z. This gives the asserted direction of the conjecture.",
+      "definitions": "Nat.gcd n m gives the specified side length. The two ZMod arguments at that same modulus form the full square quotient.",
+      "dependencies": "The witness type and its lift use Mathlib’s Nat.gcd and ZMod. Source correspondence follows from §5.1’s identical plane model and its Figure 11.",
+      "hypotheses": "The prior assumptions give a positive rectangular presentation and one allowed fixedness equation. Nat.gcd of two positive natural numbers is positive.",
+      "nonvacuity": "Figure 11 demonstrates a 6 by 4 plane presentation with a 2 by 2 witness. A constant singleton labeling gives witnesses at all positive side lengths.",
+      "quantifiers": "Under the stated premises, some single square tiling H works simultaneously at every integer cell of the plane.",
+      "scope_and_credit": "This is Kagey and Keehn’s Conjecture 5.1.1. The adjacent irreducible-plane-tiling count is a separate question. The TrureTuring theorem is credited as the later solution.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9454220270d62b51e5dd64703b5ceb976d736364431c7e24155bd3dc3918f9a4",
+  "repository": "lean4human/L4H-20261209-230035-3204-KageyKeehnRectangularTorus",
+  "reviewer_operation": "site-review-4jIQ-0GWk2ovITRBjSslEeuuAirZhgQoSMogASEMvi8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete §5.1 Conjecture 5.1.1 on page 23 is matched against the frozen manuscript and proposition by reviewing both independent positive dimensions, the right design action, the literal rectangular lift, all four compatible operational coordinate maps, translated graph fixedness, and the square witness with pointwise equality on the plane. The paper’s definitions resolve its shorthand about the symmetry and Figure 11 on page 24 identifies equivalence as the same decorated plane. The neighboring paragraph asks an independent irreducible counting question. The source poses this conjecture and the separately pinned TrureTuring declaration supplies the later affirmative answer.",
+  "source_digest": "f4bb2e3fbe6a04a29099971e2fd58a94a45ee58876922a7a222ef0eef8acae8e",
+  "target_id": "proposition"
+}
