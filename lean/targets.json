@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-230035-3204-KageyKeehnRectangularTorus",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n,m$ be positive integers, let $R$ be a subgroup of the square's dihedral group $D_8$, and let $T$ be a set of tile designs with a right $R$-action. Let $F$ be the decorated plane obtained by periodically lifting an $n\\times m$ torus tiling with designs in $T$. Suppose $F$ is fixed by a cyclic shift followed by one of $r,r^3,rf,r^3f$ belonging to $R$, with the same element acting on the tile designs. For $g=\\gcd(n,m)$, does there exist a $g\\times g$ torus tiling with designs in $T$ whose periodic lift agrees with $F$ at every cell?",
+          "title": "Kagey–Keehn Conjecture 5.1.1 on square-torus representations of rectangular torus tilings",
+          "value": "The conjecture relates a geometric symmetry of a decorated periodic plane to a square period governed only by the side lengths of the original torus. Figure 11 illustrates a $6\\times 4$ presentation that also has a $2\\times 2$ presentation."
+        },
+        "zh": {
+          "statement": "设 $n,m$ 为正整数，$R$ 为正方形的二面体群 $D_8$ 的子群，砖块图案集 $T$ 带有 $R$ 的右作用。将一个以 $T$ 为图案集的 $n\\times m$ 环面铺砌周期延拓到平面，得到铺砌 $F$。假设先作循环平移，再施加 $R$ 中的 $r,r^3,rf,r^3f$ 之一，并以同一个群元素作用于各格的图案，所得铺砌仍为 $F$。令 $g=\\gcd(n,m)$。是否存在一个以 $T$ 为图案集的 $g\\times g$ 环面铺砌，其周期延拓在每个格点上都与 $F$ 一致？",
+          "title": "Kagey–Keehn 猜想 5.1.1：换轴对称下矩形环面铺砌的方环面表示",
+          "value": "猜想把带图案的周期平面的几何对称性，与由原环面两条边长决定的正方形周期联系起来。图 11 展示了同一铺砌的 $6\\times 4$ 和 $2\\times 2$ 环面表示。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Kagey",
+          "William Keehn"
+        ],
+        "locator": "arXiv:2311.13072v1 (2023), §5.1, p. 23, Conjecture 5.1.1. Figure 11 on p. 24 illustrates the 6 × 4 and 2 × 2 presentations of the same plane tiling.",
+        "path": "README.md",
+        "prior_credit": "Peter Kagey and William Keehn stated Conjecture 5.1.1 in the 2023 preprint. The cited TrureTuring theorem proves the gcd-square conclusion for all four affine symmetries and allows the tile-design action as its label map.",
+        "revision": "8cd3326ab553b6ecdf710f1227eed5e7e9807c9a",
+        "sha256": "f4bb2e3fbe6a04a29099971e2fd58a94a45ee58876922a7a222ef0eef8acae8e"
+      },
+      "state": "preparing",
+      "target_digest": "cec198c47645494891999a7dffffeaba735bd8a66412267bfd69fe8647770a07"
+    }
+  }
 }
