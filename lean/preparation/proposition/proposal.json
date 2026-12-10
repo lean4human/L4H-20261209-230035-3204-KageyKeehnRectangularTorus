@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n,m$ be positive integers",
+      "id": "positive-dimensions",
+      "lean_fragment": "(n m : ℕ), 0 < n → 0 < m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $R$ be a subgroup of the square's dihedral group $D_8$, and let $T$ be a set of tile designs with a right $R$-action.",
+      "id": "tile-design-right-action",
+      "lean_fragment": "∀ (T : Type u) (R : Subgroup (DihedralGroup 4)) [MulAction Rᵐᵒᵖ T]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An $n\\times m$ torus tiling is a map $B\\colon(\\mathbb{Z}/n\\mathbb{Z})\\times(\\mathbb{Z}/m\\mathbb{Z})\\to T$. Its plane lift is $F(x,y)=B([x]_n,[y]_m)$ on $\\mathbb{Z}^2$.",
+      "id": "torus-and-literal-plane-lift",
+      "lean_fragment": "∀ (tiles : ZMod n → ZMod m → T) (F : ℤ × ℤ → T),\n      (∀ x y : ℤ, F (x, y) = tiles (x : ZMod n) (y : ZMod m)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $r$ for the $90^\\circ$ rotation and $f$ for reflection across a vertical line. For $h=r,r^3,rf,r^3f$, the linear part $A_h$ sends $(x,y)$ to $(-y,x),(y,-x),(y,x),(-y,-x)$, respectively.",
+      "id": "four-operational-coordinate-actions",
+      "lean_fragment": "∀ (h : R) (A : ℤ × ℤ → ℤ × ℤ) (shift center : ℤ × ℤ),\n        (((h : DihedralGroup 4) = DihedralGroup.r 1 ∧ A = (fun z => (-z.2, z.1))) ∨\n         ((h : DihedralGroup 4) = DihedralGroup.r 3 ∧ A = (fun z => (z.2, -z.1))) ∨\n         ((h : DihedralGroup 4) = DihedralGroup.r 1 * DihedralGroup.sr 0 ∧\n           A = (fun z => (z.2, z.1))) ∨\n         ((h : DihedralGroup 4) = DihedralGroup.r 3 * DihedralGroup.sr 0 ∧\n           A = (fun z => (-z.2, -z.1)))) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With an integer representative $u$ of the cyclic shift and an integral affine offset $c$ for the symmetry, fixedness means\n$$F(A_h(z+u)+c)=F(z)\\cdot h\\qquad(z\\in\\mathbb{Z}^2).$$",
+      "id": "affine-decorated-fixedness",
+      "lean_fragment": "(∀ z, F (A (z + shift) + center) = MulOpposite.op h • F z) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $g=\\gcd(n,m)$, does there exist a $g\\times g$ torus tiling with designs in $T$ whose periodic lift agrees with $F$ at every cell?",
+      "id": "positive-gcd-square-and-identical-lift",
+      "lean_fragment": "∃ H : ZMod (Nat.gcd n m) → ZMod (Nat.gcd n m) → T,\n          0 < Nat.gcd n m ∧\n            ∀ z : ℤ × ℤ, F z = H (z.1 : ZMod (Nat.gcd n m)) (z.2 : ZMod (Nat.gcd n m))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8cd3326ab553b6ecdf710f1227eed5e7e9807c9a",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target makes the rectangular lift, the right action on designs, the four affine fixedness cases and the pointwise equality of the square lift explicit.",
+      "credit": "Peter Kagey and William Keehn posed Conjecture 5.1.1 in arXiv:2311.13072v1 (2023). TrureTuring’s fixed declaration rectangular_torus_gcd_descent supplies the later affirmative solution.",
+      "motivation": "The same decorated periodic plane can have distinct torus presentations. The authors ask whether a translated axis-swapping symmetry forces a square presentation whose side length is the greatest common divisor of the original two periods.",
+      "statement": "Let $n,m$ be positive integers, let $R$ be a subgroup of the square's dihedral group $D_8$, and let $T$ be a set of tile designs with a right $R$-action. Let $F$ be the decorated plane obtained by periodically lifting an $n\\times m$ torus tiling with designs in $T$. Suppose $F$ is fixed by a cyclic shift followed by one of $r,r^3,rf,r^3f$ belonging to $R$, with the same element acting on the tile designs. For $g=\\gcd(n,m)$, does there exist a $g\\times g$ torus tiling with designs in $T$ whose periodic lift agrees with $F$ at every cell?",
+      "title": "Kagey–Keehn Conjecture 5.1.1 on square-torus representations of rectangular torus tilings"
+    },
+    "zh": {
+      "contribution": "Lean 目标明确了矩形环面的周期延拓、图案集的右作用、四种仿射不变条件，以及方环面延拓与原平面铺砌的逐格相等。",
+      "credit": "Peter Kagey 和 William Keehn 在 2023 年预印本 arXiv:2311.13072v1 提出猜想 5.1.1。TrureTuring 固定提交中的 rectangular_torus_gcd_descent 给出后续肯定解答。",
+      "motivation": "同一带图案的周期平面可以有不同的环面表示。作者问，当平面铺砌在循环平移后接换轴对称的作用下保持不变时，是否一定存在边长为原环面两条边长最大公因数的方环面表示。",
+      "statement": "设 $n,m$ 为正整数，$R$ 为正方形的二面体群 $D_8$ 的子群，砖块图案集 $T$ 带有 $R$ 的右作用。将一个以 $T$ 为图案集的 $n\\times m$ 环面铺砌周期延拓到平面，得到铺砌 $F$。假设先作循环平移，再施加 $R$ 中的 $r,r^3,rf,r^3f$ 之一，并以同一个群元素作用于各格的图案，所得铺砌仍为 $F$。令 $g=\\gcd(n,m)$。是否存在一个以 $T$ 为图案集的 $g\\times g$ 环面铺砌，其周期延拓在每个格点上都与 $F$ 一致？",
+      "title": "Kagey–Keehn 猜想 5.1.1：换轴对称下矩形环面铺砌的方环面表示"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-230035-3204-KageyKeehnRectangularTorus",
+  "review_scope": {
+    "boundary_cases": "Equal dimensions, unit moduli, negative cell coordinates, integral offsets, nonprimitive periods and every allowed symmetry are covered. A subgroup omitting all four symmetries supplies no applicable disjunct.",
+    "correspondence": {
+      "conclusion": "There exists a tiling by the same designs on the full gcd-square torus, of positive side length, that reproduces the given plane label at every integer coordinate.",
+      "correspondence": "The curried ZMod map and the integer casts give the literal lift. The four disjuncts specify the paper’s linear signed swaps. The action on the original label by op h implements the forward right action and the witness yields literal plane equality.",
+      "definitions": "A torus tiling is a design assignment on the product of the two residue class sets. Its decorated plane is the literal periodic lift, with labels in a right R-set for a subgroup of the square dihedral group.",
+      "hypotheses": "Take positive n and m and the periodic lift of a rectangular tiling. It is invariant under a cyclic shift followed by one of the two quarter turns or two diagonal reflections in R, acting on both cells and designs.",
+      "reviewer": "site-review-4jIQ-0GWk2ovITRBjSslEeuuAirZhgQoSMogASEMvi8",
+      "scope": "This review covers the full implication of Conjecture 5.1.1. The paper’s adjacent irreducible counting question has its own scope and coordinate.",
+      "source_statement": "Kagey and Keehn, arXiv:2311.13072v1, §5.1 page 23, Conjecture 5.1.1, with Figure 11 on page 24 and Definitions 1.1.1, 1.3.2, 1.5.2, 1.5.4 and 1.5.6."
+    },
+    "dependencies": "The source relies on the paper’s grid, cyclic shift, right action and tiling definitions. The frozen Lean target uses Mathlib. The separately credited reference solution uses the fixed TrureTuring theorem.",
+    "domains": "Dimensions are natural numbers with strict positivity, plane cells are integer pairs, and the design type carries the action of the opposite of a subgroup of DihedralGroup 4.",
+    "nonvacuity": "A singleton design set with trivial action of the full square dihedral group gives constant lifts at all positive sizes. Figure 11 exhibits a 6 by 4 presentation and a 2 by 2 presentation of the same decorated plane.",
+    "preparer": "site-publication-8cd3326ab553b6ecdf710f1227eed5e7e9807c9a",
+    "reviewer": "site-review-4jIQ-0GWk2ovITRBjSslEeuuAirZhgQoSMogASEMvi8",
+    "source_sha256": "f4bb2e3fbe6a04a29099971e2fd58a94a45ee58876922a7a222ef0eef8acae8e",
+    "target_digest": "cec198c47645494891999a7dffffeaba735bd8a66412267bfd69fe8647770a07"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Kagey",
+      "William Keehn"
+    ],
+    "locator": "arXiv:2311.13072v1 (2023), §5.1, p. 23, Conjecture 5.1.1. Figure 11 on p. 24 illustrates the 6 × 4 and 2 × 2 presentations of the same plane tiling.",
+    "path": "README.md",
+    "prior_credit": "Peter Kagey and William Keehn stated Conjecture 5.1.1 in the 2023 preprint. The cited TrureTuring theorem proves the gcd-square conclusion for all four affine symmetries and allows the tile-design action as its label map.",
+    "revision": "8cd3326ab553b6ecdf710f1227eed5e7e9807c9a",
+    "sha256": "f4bb2e3fbe6a04a29099971e2fd58a94a45ee58876922a7a222ef0eef8acae8e"
+  },
+  "source_digest": "f4bb2e3fbe6a04a29099971e2fd58a94a45ee58876922a7a222ef0eef8acae8e",
+  "sources": {
+    "README.md": {
+      "sha256": "f4bb2e3fbe6a04a29099971e2fd58a94a45ee58876922a7a222ef0eef8acae8e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nuniverse u\n\n/-- Kagey–Keehn, Conjecture 5.1.1, in coordinates on the decorated plane. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (T : Type u) (R : Subgroup (DihedralGroup 4)) [MulAction Rᵐᵒᵖ T]\n    (n m : ℕ), 0 < n → 0 < m →\n    ∀ (tiles : ZMod n → ZMod m → T) (F : ℤ × ℤ → T),\n      (∀ x y : ℤ, F (x, y) = tiles (x : ZMod n) (y : ZMod m)) →\n      ∀ (h : R) (A : ℤ × ℤ → ℤ × ℤ) (shift center : ℤ × ℤ),\n        (((h : DihedralGroup 4) = DihedralGroup.r 1 ∧ A = (fun z => (-z.2, z.1))) ∨\n         ((h : DihedralGroup 4) = DihedralGroup.r 3 ∧ A = (fun z => (z.2, -z.1))) ∨\n         ((h : DihedralGroup 4) = DihedralGroup.r 1 * DihedralGroup.sr 0 ∧\n           A = (fun z => (z.2, z.1))) ∨\n         ((h : DihedralGroup 4) = DihedralGroup.r 3 * DihedralGroup.sr 0 ∧\n           A = (fun z => (-z.2, -z.1)))) →\n        (∀ z, F (A (z + shift) + center) = MulOpposite.op h • F z) →\n        ∃ H : ZMod (Nat.gcd n m) → ZMod (Nat.gcd n m) → T,\n          0 < Nat.gcd n m ∧\n            ∀ z : ℤ × ℤ, F z = H (z.1 : ZMod (Nat.gcd n m)) (z.2 : ZMod (Nat.gcd n m))\n",
+    "state": "preparing",
+    "target_digest": "cec198c47645494891999a7dffffeaba735bd8a66412267bfd69fe8647770a07"
+  },
+  "target_id": "proposition"
+}

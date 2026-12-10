@@ -24,6 +24,30 @@
           "value": "猜想把带图案的周期平面的几何对称性，与由原环面两条边长决定的正方形周期联系起来。图 11 展示了同一铺砌的 $6\\times 4$ 和 $2\\times 2$ 环面表示。"
         }
       },
+      "review": {
+        "boundary_cases": "Equal dimensions, unit moduli, negative cell coordinates, integral offsets, nonprimitive periods and every allowed symmetry are covered. A subgroup omitting all four symmetries supplies no applicable disjunct.",
+        "correspondence": {
+          "conclusion": "There exists a tiling by the same designs on the full gcd-square torus, of positive side length, that reproduces the given plane label at every integer coordinate.",
+          "correspondence": "The curried ZMod map and the integer casts give the literal lift. The four disjuncts specify the paper’s linear signed swaps. The action on the original label by op h implements the forward right action and the witness yields literal plane equality.",
+          "definitions": "A torus tiling is a design assignment on the product of the two residue class sets. Its decorated plane is the literal periodic lift, with labels in a right R-set for a subgroup of the square dihedral group.",
+          "hypotheses": "Take positive n and m and the periodic lift of a rectangular tiling. It is invariant under a cyclic shift followed by one of the two quarter turns or two diagonal reflections in R, acting on both cells and designs.",
+          "reviewer": "site-review-4jIQ-0GWk2ovITRBjSslEeuuAirZhgQoSMogASEMvi8",
+          "scope": "This review covers the full implication of Conjecture 5.1.1. The paper’s adjacent irreducible counting question has its own scope and coordinate.",
+          "source_statement": "Kagey and Keehn, arXiv:2311.13072v1, §5.1 page 23, Conjecture 5.1.1, with Figure 11 on page 24 and Definitions 1.1.1, 1.3.2, 1.5.2, 1.5.4 and 1.5.6."
+        },
+        "dependencies": "The source relies on the paper’s grid, cyclic shift, right action and tiling definitions. The frozen Lean target uses Mathlib. The separately credited reference solution uses the fixed TrureTuring theorem.",
+        "domains": "Dimensions are natural numbers with strict positivity, plane cells are integer pairs, and the design type carries the action of the opposite of a subgroup of DihedralGroup 4.",
+        "evidence": {
+          "audit_sha256": "3b5317e758007c29dfcfb4e54fc04cb5858f4fa4fb7185528b91263ba0a1a675",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9454220270d62b51e5dd64703b5ceb976d736364431c7e24155bd3dc3918f9a4"
+        },
+        "nonvacuity": "A singleton design set with trivial action of the full square dihedral group gives constant lifts at all positive sizes. Figure 11 exhibits a 6 by 4 presentation and a 2 by 2 presentation of the same decorated plane.",
+        "preparer": "site-publication-8cd3326ab553b6ecdf710f1227eed5e7e9807c9a",
+        "reviewer": "site-review-4jIQ-0GWk2ovITRBjSslEeuuAirZhgQoSMogASEMvi8",
+        "source_sha256": "f4bb2e3fbe6a04a29099971e2fd58a94a45ee58876922a7a222ef0eef8acae8e",
+        "target_digest": "cec198c47645494891999a7dffffeaba735bd8a66412267bfd69fe8647770a07"
+      },
       "source": {
         "authors": [
           "Peter Kagey",
@@ -35,7 +59,7 @@
         "revision": "8cd3326ab553b6ecdf710f1227eed5e7e9807c9a",
         "sha256": "f4bb2e3fbe6a04a29099971e2fd58a94a45ee58876922a7a222ef0eef8acae8e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cec198c47645494891999a7dffffeaba735bd8a66412267bfd69fe8647770a07"
     }
   }
